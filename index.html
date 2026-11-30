@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read-only inventory of an agent's live spend permissions, with unsigned revoke drafts. Never holds a key.">
+  <title>ungrant — agent permission inventory</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="kicker">read only · never signs</div>
+        <h1>ungrant</h1>
+        <p class="lede">List the spend permissions an agent address still has open — session keys, allowances, modules, FLOP channels — and copy an unsigned revoke draft for a human to sign. It is not a wallet.</p>
+      </div>
+    </header>
+
+    <form id="form" class="card toolbar" action="#">
+      <label>
+        Chain
+        <select id="chain" name="chain">
+          <option value="flop-testnet">FLOP testnet</option>
+          <option value="base">Base</option>
+          <option value="ethereum">Ethereum</option>
+        </select>
+      </label>
+      <label class="grow">
+        Agent address
+        <input id="address" name="address" spellcheck="false" autocomplete="off" placeholder="SS58 or 0x…">
+      </label>
+      <div class="actions">
+        <button type="submit" id="run">List permissions</button>
+        <button type="button" id="example" class="ghost">Load FLOP demo</button>
+      </div>
+    </form>
+
+    <p class="hint" id="hint">FLOP reads in the browser need a pasted CLI report (public RPC is often not CORS-open). Base tries Blockscout, then falls back to paste. Nothing here is signed.</p>
+
+    <label class="paste-label">Paste a CLI report (optional)
+      <textarea id="paste" rows="4" placeholder='{"ok":true,"chain":"flop-testnet",...}'></textarea>
+    </label>
+
+    <section id="verdict" class="verdict idle" aria-live="polite">
+      <div class="rail" aria-hidden="true"></div>
+      <div>
+        <div class="tone" id="verdictTone">Idle</div>
+        <h2 id="verdictHeadline">Enter an address, or load the FLOP demo.</h2>
+        <p id="verdictBody">ungrant never holds a key and never submits a transaction.</p>
+      </div>
+    </section>
+
+    <section class="card wide">
+      <div class="card-head">
+        <h3>Live permissions</h3>
+        <span class="count" id="liveCount">0</span>
+      </div>
+      <div class="table-wrap" id="table"></div>
+    </section>
+
+    <section class="card wide" id="historyCard" hidden>
+      <div class="card-head">
+        <h3>History</h3>
+        <span class="count" id="historyCount">0</span>
+      </div>
+      <div class="table-wrap" id="history"></div>
+    </section>
+
+    <section class="card wide" id="caveatCard" hidden>
+      <div class="card-head"><h3>Caveats</h3></div>
+      <ul id="caveats"></ul>
+    </section>
+
+    <footer>
+      <p>Unaffiliated with Flop Labs and with Revoke.cash. We studied revoke.cash's public method (events, then a live allowance read) and wrote our own code; we did not copy theirs. Testnet FLOP has no value. This page cannot recover stolen funds.</p>
+      <p>
+        Source: <a href="https://github.com/xbtMelchizedek/ungrant">xbtMelchizedek/ungrant</a>.
+        CLI: <code>node src/run.js --chain flop-testnet --address &lt;SS58&gt; --channels ledger.jsonl --json</code>
+      </p>
+    </footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

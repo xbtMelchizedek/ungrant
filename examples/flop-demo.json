@@ -1,0 +1,210 @@
+{
+  "ok": true,
+  "readOnly": true,
+  "signed": false,
+  "chain": "flop-testnet",
+  "address": "5H6tPDowufPbNwLNQfwpbvQK9D9dEf6T8JRQYivQztmRCSQ6",
+  "at": {
+    "head": 483778,
+    "finalized": 483773,
+    "genesis": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
+    "spec": 1014042
+  },
+  "balances": {
+    "free": "339564181071152238",
+    "reserved": "0",
+    "frozen": "0",
+    "free_flop": "0.339564181071152238",
+    "reserved_flop": "0.000000000000000000",
+    "frozen_flop": "0.000000000000000000",
+    "nonce": 18
+  },
+  "rows": [],
+  "history": [
+    {
+      "id": "flop-channel:0x6ffa6f3eaf56f66c8dbfc71d0d32ba4f2ebc42ffd1129630587fd90fbab11da9",
+      "kind": "flop-channel",
+      "subject": "computeChannel",
+      "grantee": "5CqRMYJNxU4Ym2vTgk3mayzVmhXy2b11LVt9Pn536XkBGTrt",
+      "amount": "250000000000000000",
+      "amountLabel": "0.250000000000000000 FLOP escrow",
+      "channel": "0x6ffa6f3eaf56f66c8dbfc71d0d32ba4f2ebc42ffd1129630587fd90fbab11da9",
+      "state": "Closed",
+      "openedAt": 462154,
+      "sla": {
+        "maxTurns": "1",
+        "maxDuration": "120",
+        "reattestEvery": "1"
+      },
+      "live": false,
+      "note": "Closed or absent. Stored escrow is historical, not locked funds."
+    },
+    {
+      "id": "flop-channel:0x7cd9b1e11f19b3d6b7636c0890b09cd422cf7a8d8db481b879207eb7f9151240",
+      "kind": "flop-channel",
+      "subject": "computeChannel",
+      "grantee": "5CqRMYJNxU4Ym2vTgk3mayzVmhXy2b11LVt9Pn536XkBGTrt",
+      "amount": "500000000000000000",
+      "amountLabel": "0.500000000000000000 FLOP escrow",
+      "channel": "0x7cd9b1e11f19b3d6b7636c0890b09cd422cf7a8d8db481b879207eb7f9151240",
+      "state": "Closed",
+      "openedAt": 462793,
+      "sla": {
+        "maxTurns": "1",
+        "maxDuration": "1,200",
+        "reattestEvery": "1"
+      },
+      "live": false,
+      "note": "Closed or absent. Stored escrow is historical, not locked funds."
+    },
+    {
+      "id": "flop-channel:0x5b2fe1469d8b379903ee6a704579b5c32ccccfd10bd607d09b1f8e5ca41d6bef",
+      "kind": "flop-channel",
+      "subject": "computeChannel",
+      "grantee": "5Gj5xSVb1wVUymXPeqy2bJEapEb8ksNTP8xepmz79xBXFshB",
+      "amount": "50000000000000000",
+      "amountLabel": "0.050000000000000000 FLOP escrow",
+      "channel": "0x5b2fe1469d8b379903ee6a704579b5c32ccccfd10bd607d09b1f8e5ca41d6bef",
+      "state": "Closed",
+      "openedAt": 463486,
+      "sla": {
+        "maxTurns": "1",
+        "maxDuration": "1,200",
+        "reattestEvery": "1"
+      },
+      "live": false,
+      "note": "Closed or absent. Stored escrow is historical, not locked funds."
+    },
+    {
+      "id": "flop-channel:0x8d7d89008273898de54e93bfccd93feb302e1aaaf076d6606e09142cc45c639c",
+      "kind": "flop-channel",
+      "subject": "computeChannel",
+      "grantee": "5DLMZtB5it7s6DZRmd98ABzfY8zPx9JBAAcvCtgXTL4ttSkC",
+      "amount": "50000000000000000",
+      "amountLabel": "0.050000000000000000 FLOP escrow",
+      "channel": "0x8d7d89008273898de54e93bfccd93feb302e1aaaf076d6606e09142cc45c639c",
+      "state": "Closed",
+      "openedAt": 464127,
+      "sla": {
+        "maxTurns": "1",
+        "maxDuration": "1,200",
+        "reattestEvery": "1"
+      },
+      "live": false,
+      "note": "Closed or absent. Stored escrow is historical, not locked funds."
+    },
+    {
+      "id": "flop-channel:0x90aec6fea16e4ddf0bfbed057c5b9f87e4766e35107af4005348b411e466ab13",
+      "kind": "flop-channel",
+      "subject": "computeChannel",
+      "grantee": "5Gn9kkhkcetofv758EqA7b5jkqDEFi9BxYBLf1sj7aSsaLpc",
+      "amount": "50000000000000000",
+      "amountLabel": "0.050000000000000000 FLOP escrow",
+      "channel": "0x90aec6fea16e4ddf0bfbed057c5b9f87e4766e35107af4005348b411e466ab13",
+      "state": "Closed",
+      "openedAt": 464157,
+      "sla": {
+        "maxTurns": "1",
+        "maxDuration": "1,200",
+        "reattestEvery": "1"
+      },
+      "live": false,
+      "note": "Closed or absent. Stored escrow is historical, not locked funds."
+    },
+    {
+      "id": "flop-channel:0x15b9c7801f1fd788f16047177d6cdea054025a42cf29a025a9c194aaa9ba1ac8",
+      "kind": "flop-channel",
+      "subject": "computeChannel",
+      "grantee": "5DHiixKYqPWcLi8qpAF9fUGbAAvyR98QcegdZPWdWrwLp2QW",
+      "amount": "850000000000000000",
+      "amountLabel": "0.850000000000000000 FLOP escrow",
+      "channel": "0x15b9c7801f1fd788f16047177d6cdea054025a42cf29a025a9c194aaa9ba1ac8",
+      "state": "Closed",
+      "openedAt": 473867,
+      "sla": {
+        "maxTurns": "1,024",
+        "maxDuration": "1,200",
+        "reattestEvery": "1"
+      },
+      "live": false,
+      "note": "Closed or absent. Stored escrow is historical, not locked funds."
+    },
+    {
+      "id": "flop-channel:0x89e20c61a6380b30cabe55934e6041af8b75f1d903f0276f220a39e5d78c2170",
+      "kind": "flop-channel",
+      "subject": "computeChannel",
+      "grantee": "5DHiixKYqPWcLi8qpAF9fUGbAAvyR98QcegdZPWdWrwLp2QW",
+      "amount": "850000000000000000",
+      "amountLabel": "0.850000000000000000 FLOP escrow",
+      "channel": "0x89e20c61a6380b30cabe55934e6041af8b75f1d903f0276f220a39e5d78c2170",
+      "state": "Closed",
+      "openedAt": 475358,
+      "sla": {
+        "maxTurns": "1,024",
+        "maxDuration": "1,200",
+        "reattestEvery": "1"
+      },
+      "live": false,
+      "note": "Closed or absent. Stored escrow is historical, not locked funds."
+    },
+    {
+      "id": "flop-channel:0x0913f7d03745763da9f1fc99eb20ffba77f9e38689fdcc105bfd0ac5e0df5bfb",
+      "kind": "flop-channel",
+      "subject": "computeChannel",
+      "grantee": "5DoYDHw4RsbscJFQiu8gbaGKPtpkDXgz2mRWwVs2urGqFXuD",
+      "amount": "850000000000000000",
+      "amountLabel": "0.850000000000000000 FLOP escrow",
+      "channel": "0x0913f7d03745763da9f1fc99eb20ffba77f9e38689fdcc105bfd0ac5e0df5bfb",
+      "state": "Closed",
+      "openedAt": 477059,
+      "sla": {
+        "maxTurns": "1,024",
+        "maxDuration": "1,200",
+        "reattestEvery": "1"
+      },
+      "live": false,
+      "note": "Closed or absent. Stored escrow is historical, not locked funds."
+    },
+    {
+      "id": "flop-channel:0x6b0994e993e112bfd062c4a3b3b3c5e4325dda02f6c853b5b87048f3f379ddbc",
+      "kind": "flop-channel",
+      "subject": "computeChannel",
+      "grantee": "5FjacfC43LucnouRWMDkzxpuifUcJJuypBsxSshdZH8YhL2k",
+      "amount": "8620000000000000000",
+      "amountLabel": "8.620000000000000000 FLOP escrow",
+      "channel": "0x6b0994e993e112bfd062c4a3b3b3c5e4325dda02f6c853b5b87048f3f379ddbc",
+      "state": "Closed",
+      "openedAt": 480251,
+      "sla": {
+        "maxTurns": "8",
+        "maxDuration": "1,200",
+        "reattestEvery": "1"
+      },
+      "live": false,
+      "note": "Closed or absent. Stored escrow is historical, not locked funds."
+    },
+    {
+      "id": "flop-channel:0xcbeb3234375e1195973ff11011cb42f043c6d1f0a7c131084d2c70cf21a80791",
+      "kind": "flop-channel",
+      "subject": "computeChannel",
+      "grantee": "5EXcecqikox6xaWTAwQzi8A98o7GY1Ks37qtEaHgbgbGH2x7",
+      "amount": "8580000000000000000",
+      "amountLabel": "8.580000000000000000 FLOP escrow",
+      "channel": "0xcbeb3234375e1195973ff11011cb42f043c6d1f0a7c131084d2c70cf21a80791",
+      "state": "Closed",
+      "openedAt": 481979,
+      "sla": {
+        "maxTurns": "8",
+        "maxDuration": "1,200",
+        "reattestEvery": "1"
+      },
+      "live": false,
+      "note": "Closed or absent. Stored escrow is historical, not locked funds."
+    }
+  ],
+  "drafts": [],
+  "caveats": [
+    "ComputeChannel.Channels is keyed by channel id only. Open channels not in --channels / the ledger file are omitted."
+  ],
+  "sessionAsDelegate": 0
+}

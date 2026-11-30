@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "readOnly": true,
+  "signed": false,
+  "chain": "base",
+  "address": "0x0e75914f2602b1e5a1e06f4611b7257d195c8074",
+  "at": {
+    "block": 64433155
+  },
+  "rows": [
+    {
+      "id": "erc20:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913:0x365e345df9b1a25e90ac7c5892f3e62fe4cd6f86",
+      "kind": "erc20",
+      "subject": "USDC (0x833589fcd6edb6e08f4c7c32d4f71b54bda02913)",
+      "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "grantee": "0x365e345df9b1a25e90ac7c5892f3e62fe4cd6f86",
+      "amount": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+      "amountLabel": "unlimited USDC",
+      "unlimited": true,
+      "permit2Master": false,
+      "lastActivityMs": null,
+      "hasCode": true,
+      "live": true,
+      "draft": {
+        "kind": "erc20.approve",
+        "ready": true,
+        "args": {
+          "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "spender": "0x365e345df9b1a25e90ac7c5892f3e62fe4cd6f86",
+          "amount": "0",
+          "chainId": 8453
+        },
+        "calldata": {
+          "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "data": "0x095ea7b3000000000000000000000000365e345df9b1a25e90ac7c5892f3e62fe4cd6f860000000000000000000000000000000000000000000000000000000000000000",
+          "value": "0x0",
+          "chainId": 8453
+        },
+        "note": "Same function as approve, with amount 0. Does not recover tokens already transferred. Does not clear Permit2 sub-approvals or session keys."
+      },
+      "flags": [
+        "unlimited",
+        "unverified-spender"
+      ]
+    }
+  ],
+  "history": [],
+  "drafts": [
+    {
+      "id": "erc20:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913:0x365e345df9b1a25e90ac7c5892f3e62fe4cd6f86",
+      "kind": "erc20.approve",
+      "ready": true,
+      "args": {
+        "token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "spender": "0x365e345df9b1a25e90ac7c5892f3e62fe4cd6f86",
+        "amount": "0",
+        "chainId": 8453
+      },
+      "calldata": {
+        "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "data": "0x095ea7b3000000000000000000000000365e345df9b1a25e90ac7c5892f3e62fe4cd6f860000000000000000000000000000000000000000000000000000000000000000",
+        "value": "0x0",
+        "chainId": 8453
+      },
+      "note": "Same function as approve, with amount 0. Does not recover tokens already transferred. Does not clear Permit2 sub-approvals or session keys."
+    }
+  ],
+  "caveats": [
+    "Blockscout allowances unavailable (blockscout_http_403).",
+    "Coinbase spend permissions are not listed unless supplied as a fixture: only the permission hash is indexed, so a default full-chain scan is out of scope for v1."
+  ]
+}
