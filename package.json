@@ -1,0 +1,22 @@
+{
+  "name": "ungrant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only inventory of an agent's live spend permissions, with unsigned revoke drafts. Never holds a key.",
+  "license": "MIT",
+  "bin": {
+    "ungrant": "src/run.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "report": "node src/run.js",
+    "secret-scan": "python3 scripts/secret_scan.py"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "optionalDependencies": {
+    "@polkadot/api": "^16.4.8"
+  }
+}
