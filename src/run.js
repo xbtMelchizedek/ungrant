@@ -4,6 +4,7 @@
 import { readFileSync } from "node:fs";
 import { loadChannelIds } from "./adapters/flop-channel.js";
 import { evmChain, readEvmInventory } from "./evm-live.js";
+import { resolveChannelIds } from "./flop-discover.js";
 import { connectFlop, readFlopAccount } from "./flop-live.js";
 import { chainById, FLOP_TESTNET } from "./pins.js";
 import { assembleEvm, assembleFlop } from "./report.js";
@@ -12,6 +13,7 @@ const usage = `ungrant — read-only agent permission inventory (never signs)
 
 Usage:
   node src/run.js --chain flop-testnet --address <SS58> [--channels file.jsonl]
+       # --channels is optional when the explorer can list the agent's channels
   node src/run.js --chain base --address <0x...> [--from-block N]
   node src/run.js --json ...            # machine-readable report
   node src/run.js --help
@@ -80,11 +82,12 @@ try {
   if (!pin) fail(`unknown chain ${args.chain}`);
 
   if (pin.id === "flop-testnet") {
-    let ids = [];
-    if (args.channels) ids = loadChannelIds(readFileSync(args.channels, "utf8"));
+    let fileIds = [];
+    if (args.channels) fileIds = loadChannelIds(readFileSync(args.channels, "utf8"));
     const api = await connectFlop({ rpc: args.rpc || FLOP_TESTNET.rpc, genesis: FLOP_TESTNET.genesis });
     try {
-      const raw = await readFlopAccount(api, args.address, ids);
+      const resolved = await resolveChannelIds(args.address, { fileIds, explorer: FLOP_TESTNET.explorer });
+      const raw = await readFlopAccount(api, args.address, resolved.ids, { caveats: resolved.caveats });
       const report = assembleFlop(raw);
       if (args.json) console.log(JSON.stringify(report, null, 2));
       else printHuman(report);

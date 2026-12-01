@@ -36,7 +36,7 @@ const human = (v) => {
   return v.toHuman?.() ?? v.toJSON?.() ?? v;
 };
 
-export async function readFlopAccount(api, address, channelIds = []) {
+export async function readFlopAccount(api, address, channelIds = [], { caveats } = {}) {
   const header = await api.rpc.chain.getHeader();
   const finalized = await api.rpc.chain.getFinalizedHead();
   const finHeader = await api.rpc.chain.getHeader(finalized);
@@ -127,7 +127,7 @@ export async function readFlopAccount(api, address, channelIds = []) {
     agentsByOwner,
     assetApprovals,
     channels,
-    caveats: [
+    caveats: caveats ?? [
       "ComputeChannel.Channels is keyed by channel id only. Open channels not in --channels / the ledger file are omitted.",
     ],
   };

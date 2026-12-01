@@ -12,6 +12,7 @@ Unaffiliated with Flop Labs and with [Revoke.cash](https://revoke.cash). We stud
 
 ```bash
 npm test                # offline unit tests, no network
+node src/run.js --chain flop-testnet --address 5H6tPDowufPbNwLNQfwpbvQK9D9dEf6T8JRQYivQztmRCSQ6 --json
 node src/run.js --chain flop-testnet --address 5H6tPDowufPbNwLNQfwpbvQK9D9dEf6T8JRQYivQztmRCSQ6 \
   --channels examples/flop-channels.jsonl --json
 node src/run.js --chain base --address 0xYourAgent
@@ -19,14 +20,14 @@ node src/run.js --chain base --address 0xYourAgent
 
 FLOP live reads need `@polkadot/api` (`npm install`). Genesis is pinned to `0x918abd58…cfd800` and the CLI exits 2 on a mismatch. Base and Ethereum refuse a chain-id mismatch the same way.
 
-## What v0.1.0 shows
+## What it shows
 
 For a FLOP testnet address:
 
 - `FlopSessionKeys` granted by the account, and sessions where it is the delegate
 - `AgentWallet` and sponsored-payment rows when present
 - Asset-pallet approvals on known voucher instruments
-- Open or `PendingAck` compute channels **whose ids you supply** (`--channels` jsonl or a bare hex list), plus reserved escrow
+- Open or `PendingAck` compute channels for the agent: looked up from `https://testnet.flopscan.io/api/compute-channels?agent=` when that API is healthy, then re-read on chain. `--channels` (jsonl or a bare hex list) is still accepted and is unioned with anything discovered. If the explorer is 503 (or otherwise unusable), the report fails closed on discovery and prints a caveat. Plus reserved escrow.
 - Closed channels in a history section (stored escrow is historical, not locked funds)
 
 For a Base (or Ethereum) address:
@@ -43,7 +44,7 @@ Each live row can carry an **unsigned** draft: a `flop tx …` line, or EVM call
 ## What it will not do
 
 - Sign, send, or store keys
-- Scan every FLOP `Channels` entry (there is no by-agent index)
+- Scan every FLOP `Channels` entry (there is no by-agent index). Channel discovery uses the explorer's `?agent=` lookup only; a 503 fails closed with a caveat.
 - Recover stolen funds
 - Inventory MCP OAuth tokens or unsigned x402 nonces (see caveats and starter issues)
 
@@ -53,6 +54,7 @@ Each live row can carry an **unsigned** draft: a `flop tx …` line, or EVM call
 |---|---|
 | `src/run.js` | CLI |
 | `src/report.js`, `src/flags.js`, `src/drafts.js`, `src/pins.js` | assembly, rules, unsigned payloads, pins |
+| `src/flop-discover.js` | FLOP explorer channel-id lookup (`?agent=` only; never scans `Channels`) |
 | `src/adapters/` | one file per permission kind |
 | `index.html`, `styles.css`, `app.js` | the page (Arc-inspired free tokens; no wallet connect) |
 | `test/` | offline tests |
